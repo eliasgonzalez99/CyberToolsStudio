@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTools JS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ CyberTools JS</h1>
+            <p>Mini toolkit de ciberseguridad para aprender y practicar</p>
+        </div>
+
+        <div class="tools-grid">
+            <!-- Hash Generator -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <span class="tool-icon">🔐</span>
+                    <h2 class="tool-title">Hash Generator</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Texto a hashear</label>
+                    <textarea class="textarea-field" id="hashInput" placeholder="Escribe o pega tu texto aquí..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Algoritmo</label>
+                    <select id="hashAlgorithm">
+                        <option value="SHA-256">SHA-256</option>
+                        <option value="SHA-512">SHA-512</option>
+                        <option value="SHA-1">SHA-1</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="generateHash()">
+                    <span>⚡</span> Generar Hash
+                </button>
+
+                <div class="output-box" id="hashOutput" style="display:none;">
+                    <button class="copy-btn" onclick="copyToClipboard('hashResult')">📋 Copiar</button>
+                    <span class="output-label">Hash generado:</span>
+                    <div class="output-value" id="hashResult"></div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Tip:</strong> Los hashes son funciones unidireccionales. SHA-256 es el estándar más usado en blockchain y seguridad.
+                </div>
+            </div>
+
+            <!-- Base64 Encoder/Decoder -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <span class="tool-icon">🔄</span>
+                    <h2 class="tool-title">Base64 Encoder/Decoder</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Entrada</label>
+                    <textarea class="textarea-field" id="base64Input" placeholder="Texto o Base64..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="encodeBase64()">
+                        <span>📤</span> Codificar
+                    </button>
+                    <button class="btn btn-secondary" onclick="decodeBase64()">
+                        <span>📥</span> Decodificar
+                    </button>
+                </div>
+
+                <div class="output-box" id="base64Output" style="display:none;">
+                    <button class="copy-btn" onclick="copyToClipboard('base64Result')">📋 Copiar</button>
+                    <span class="output-label">Resultado:</span>
+                    <div class="output-value" id="base64Result"></div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Tip:</strong> Base64 convierte datos binarios a texto ASCII. Común en email, JSON y transmisión de datos.
+                </div>
+            </div>
+
+            <!-- Password Generator -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <span class="tool-icon">🔑</span>
+                    <h2 class="tool-title">Password Generator</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Longitud: <span id="pwdLengthValue">16</span></label>
+                    <input type="range" class="input-field" id="pwdLength" min="8" max="64" value="16" 
+                           oninput="document.getElementById('pwdLengthValue').textContent = this.value" 
+                           style="padding: 5px;">
+                </div>
+
+                <div class="password-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="pwdUppercase" checked>
+                        <span>Mayúsculas</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="pwdLowercase" checked>
+                        <span>Minúsculas</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="pwdNumbers" checked>
+                        <span>Números</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="pwdSymbols" checked>
+                        <span>Símbolos</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary" onclick="generatePassword()">
+                    <span>🎲</span> Generar Contraseña
+                </button>
+
+                <div class="output-box" id="passwordOutput" style="display:none;">
+                    <button class="copy-btn" onclick="copyToClipboard('passwordResult')">📋 Copiar</button>
+                    <span class="output-label">Contraseña generada:</span>
+                    <div class="output-value" id="passwordResult"></div>
+                </div>
+
+                <div class="stats-grid" id="passwordStats" style="display:none;">
+                    <div class="stat-card">
+                        <div class="stat-value" id="pwdEntropy">0</div>
+                        <div class="stat-label">Bits de entropía</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="pwdStrength">-</div>
+                        <div class="stat-label">Fuerza</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IP Info Lookup -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <span class="tool-icon">🌐</span>
+                    <h2 class="tool-title">IP Info Lookup</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Dirección IP</label>
+                    <input type="text" class="input-field" id="ipInput" placeholder="ej: 8.8.8.8">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="lookupIP()">
+                        <span>🔍</span> Buscar Info
+                    </button>
+                    <button class="btn btn-secondary" onclick="getMyIP()">
+                        <span>📍</span> Mi IP
+                    </button>
+                </div>
+
+                <div id="ipLoading" style="display:none; margin-top: 15px;">
+                    <span class="loading"></span> Consultando información...
+                </div>
+
+                <div id="ipResult" style="display:none;">
+                    <div class="ip-info-grid">
+                        <div class="ip-info-item">
+                            <div class="ip-info-label">IP Address</div>
+                            <div class="ip-info-value" id="ipAddress">-</div>
+                        </div>
+                        <div class="ip-info-item">
+                            <div class="ip-info-label">País</div>
+                            <div class="ip-info-value" id="ipCountry">-</div>
+                        </div>
+                        <div class="ip-info-item">
+                            <div class="ip-info-label">Ciudad</div>
+                            <div class="ip-info-value" id="ipCity">-</div>
+                        </div>
+                        <div class="ip-info-item">
+                            <div class="ip-info-label">ISP</div>
+                            <div class="ip-info-value" id="ipISP">-</div>
+                        </div>
+                        <div class="ip-info-item">
+                            <div class="ip-info-label">Coordenadas</div>
+                            <div class="ip-info-value" id="ipCoords">-</div>
+                        </div>
+                        <div class="ip-info-item">
+                            <div class="ip-info-label">Zona Horaria</div>
+                            <div class="ip-info-value" id="ipTimezone">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ipError" style="display:none;"></div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Tip:</strong> Usa APIs públicas como ipapi.co para obtener geolocalización y datos de red.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🛡️ <strong>CyberTools JS</strong> - Toolkit educativo de ciberseguridad</p>
+            <p>Construido con Vanilla JS + Web Crypto API | <a href="https://github.com/yourusername/cybertools-js" target="_blank">GitHub</a></p>
+        </div>
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>
